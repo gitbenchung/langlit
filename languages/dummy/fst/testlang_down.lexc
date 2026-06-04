@@ -1,0 +1,85 @@
+Multichar_Symbols
+
+[V]                         ! Verb
+[N]                         ! Noun
+[S.1Sg]                     ! Subject 1st singular
+[S.2Sg]                     ! Subject 2nd singular
+[S.3Sg]                     ! Subject 3rd singular
+[S.1Pl]                     ! Subject 1st plural
+[S.2Pl]                     ! Subject 2nd plural
+[S.3Pl]                     ! Subject 3rd plural
+[Intr]                      ! Intransitive
+[Trns]                      ! Transitive
+[Pres]                      ! Present
+[Past]                      ! Past
+[Pl]                        ! Plural
+
+LEXICON Root
+IntransitivePrefix ;
+TransitivePrefix ;
+NounRoot ;
+
+! ------------------------------------------------------------------
+! Verb Prefixes (subject agreement)
+! Upper side: [tags]+   (tags only, no surface)
+! Lower side: surface form
+! ------------------------------------------------------------------
+
+LEXICON IntransitivePrefix
+[Intr][S.1Sg]+:na       VerbRoot ; ! I
+[Intr][S.2Sg]+:ka       VerbRoot ; ! you
+[Intr][S.3Sg]+:ta       VerbRoot ; ! he/she/it
+[Intr][S.1Pl]+:wa       VerbRoot ; ! we
+[Intr][S.2Pl]+:naka     VerbRoot ; ! you all
+[Intr][S.3Pl]+:ki       VerbRoot ; ! they
+
+LEXICON TransitivePrefix
+[Trns][S.1Sg]+:na       VerbRoot ; ! I
+[Trns][S.2Sg]+:ka       VerbRoot ; ! you
+[Trns][S.3Sg]+:ta       VerbRoot ; ! he/she/it
+[Trns][S.1Pl]+:wa       VerbRoot ; ! we
+[Trns][S.2Pl]+:naka     VerbRoot ; ! you all
+[Trns][S.3Pl]+:ki       VerbRoot ; ! they
+
+! ------------------------------------------------------------------
+! Verb Roots
+! Upper side: gloss   (English meaning only, no |)
+! Lower side: surface form
+! ------------------------------------------------------------------
+
+LEXICON VerbRoot
+walk:walka     VerbSuffix ; ! walk
+eat:ita        VerbSuffix ; ! eat
+see:siya       VerbSuffix ; ! see
+sleep:slipa    VerbSuffix ; ! sleep
+give:giva      VerbSuffix ; ! give
+
+! ------------------------------------------------------------------
+! Verb Suffixes (tense)
+! Upper side: [tag]+
+! Lower side: surface form
+! ------------------------------------------------------------------
+
+LEXICON VerbSuffix
+[Pres]+:0      # ; ! present (no overt suffix)
+[Past]+:pas    # ; ! past
+
+! ------------------------------------------------------------------
+! Noun Roots
+! Upper side: gloss   (English meaning only, no |)
+! Lower side: surface form
+! ------------------------------------------------------------------
+
+LEXICON NounRoot
+house:hawse     NounSuffix ; ! house
+hand:handa      NounSuffix ; ! hand
+water:wata      NounSuffix ; ! water
+stone:stona     NounSuffix ; ! stone
+
+! ------------------------------------------------------------------
+! Noun Suffixes
+! ------------------------------------------------------------------
+
+LEXICON NounSuffix
++:0           # ; ! singular (no overt suffix)
+[Pl]+:ki      # ; ! plural

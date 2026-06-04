@@ -1,0 +1,16 @@
+tokens:
+  a: [vowel]
+  e: [vowel, front]
+  i: [vowel, front]
+  o: [vowel]
+  u: [vowel]
+  p: [consonant]
+  t: [consonant]
+  k: [consonant]
+  s: [consonant]
+  m: [consonant]
+  n: [consonant]
+  l: [consonant]
+  w: [consonant]
+
+rules: []

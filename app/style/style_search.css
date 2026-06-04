@@ -1,0 +1,525 @@
+/* Search page styles (02_Search.py) */
+
+.search-page-hero {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0.3rem 0 1rem 0;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 1rem;
+}
+.search-page-hero h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    line-height: 1.15;
+}
+.search-page-hero p {
+    margin: 0.35rem 0 0 0;
+    color: #64748b;
+    font-size: 0.98rem;
+}
+.search-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(88px, 1fr));
+    gap: 0.55rem;
+    min-width: min(520px, 100%);
+}
+.search-stat-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 0.55rem 0.7rem;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+}
+.search-stat-card strong {
+    display: block;
+    color: #0f172a;
+    font-size: 1.28rem;
+    line-height: 1.1;
+}
+.search-stat-card span {
+    display: block;
+    color: #64748b;
+    font-size: 0.73rem;
+    letter-spacing: 0.035em;
+    margin-top: 0.16rem;
+    text-transform: uppercase;
+}
+.morph-selection-chip {
+    display: inline-block;
+    background: rgba(23, 162, 184, 0.12);
+    color: #0f5f6d;
+    border: 1px solid rgba(23, 162, 184, 0.28);
+    border-radius: 999px;
+    padding: 0.32rem 0.72rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.search-intro {
+    color: #475569;
+    font-size: 0.96rem;
+    margin: 0.25rem 0 0.75rem 0;
+    padding: 0.7rem 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+.active-search-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.75rem;
+    border-left: 5px solid #17a2b8;
+    background: linear-gradient(90deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+.active-search-heading span:last-child {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+.query-builder-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 1rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    margin-bottom: 0.75rem;
+}
+.filter-canvas {
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 0.65rem 0.75rem;
+    background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.08), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    margin-bottom: 0.45rem;
+}
+.filter-canvas h4 {
+    margin-bottom: 0.15rem;
+}
+.filter-card {
+    margin: 0.45rem 0;
+    padding: 0.55rem 0.65rem;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+.filter-sequence {
+    border-color: #99f6e4;
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+}
+.filter-utterance {
+    border-color: #bfdbfe;
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+}
+.filter-icon {
+    width: 1.95rem;
+    height: 1.95rem;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #0f172a;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+.filter-chip-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+    margin: 0.25rem 0;
+    padding: 0.35rem;
+    border-radius: 12px;
+    background: rgba(248,250,252,0.8);
+    border: 1px dashed #cbd5e1;
+}
+.filter-composer {
+    margin-top: 0.35rem;
+    padding: 0.4rem;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(226,232,240,0.9);
+}
+.suggestion-grid {
+    margin: 0.7rem 0;
+    padding: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fbfdff;
+}
+.suggestion-title {
+    font-weight: 650;
+    color: #0f172a;
+}
+.suggestion-meta {
+    margin-left: 0.4rem;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+.query-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0.35rem 0 0.8rem 0;
+}
+.query-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.25rem 0.58rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+    border: 1px solid transparent;
+}
+.query-chip-text {
+    background: rgba(59, 130, 246, 0.11);
+    color: #1d4ed8;
+    border-color: rgba(59, 130, 246, 0.22);
+}
+.query-chip-morph {
+    background: rgba(20, 184, 166, 0.12);
+    color: #0f766e;
+    border-color: rgba(20, 184, 166, 0.26);
+}
+.query-chip-tag {
+    background: rgba(132, 204, 22, 0.14);
+    color: #3f6212;
+    border-color: rgba(132, 204, 22, 0.26);
+}
+.query-chip-tag-exclude {
+    background: rgba(244, 63, 94, 0.12);
+    color: #be123c;
+    border-color: rgba(244, 63, 94, 0.25);
+}
+.query-chip-semantic {
+    background: rgba(168, 85, 247, 0.12);
+    color: #7e22ce;
+    border-color: rgba(168, 85, 247, 0.25);
+}
+.condition-section {
+    margin: 0.65rem 0;
+    padding: 0.8rem 0.9rem;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+.condition-sequence {
+    background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    border-color: #99f6e4;
+}
+.condition-global {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+.condition-lane-help {
+    margin: 0.3rem 0 0.55rem 0;
+    color: #0f766e;
+    font-size: 0.9rem;
+}
+.sequence-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.35rem 0 0.55rem 0;
+}
+.sequence-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.36rem 0.74rem;
+    background: rgba(20, 184, 166, 0.13);
+    color: #0f766e;
+    border: 1px solid rgba(20, 184, 166, 0.28);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+.sequence-mode {
+    background: rgba(99, 102, 241, 0.12);
+    color: #4338ca;
+    border-color: rgba(99, 102, 241, 0.25);
+}
+.sequence-arrow {
+    color: #64748b;
+    font-weight: 700;
+}
+.query-chip-morph-mode {
+    background: rgba(99, 102, 241, 0.12);
+    color: #4338ca;
+    border-color: rgba(99, 102, 241, 0.24);
+}
+.query-chip-morph-exclude {
+    background: rgba(251, 113, 133, 0.13);
+    color: #be123c;
+    border-color: rgba(251, 113, 133, 0.25);
+}
+.search-explanation {
+    margin: 0.35rem 0 0 0;
+    padding: 0.48rem 0.65rem;
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+    color: #334155;
+    font-size: 0.86rem;
+    line-height: 1.32;
+}
+.search-explanation code {
+    color: #1e3a8a;
+    background: #eff6ff;
+    padding: 0.08rem 0.28rem;
+    border-radius: 5px;
+}
+.condition-delete-grid {
+    margin-top: 0.35rem;
+    padding-top: 0.25rem;
+    border-top: 1px dashed #e2e8f0;
+}
+.morph-span-hit {
+    outline: 1px solid rgba(15, 23, 42, 0.15);
+    outline-offset: 1px;
+}
+@media (max-width: 900px) {
+    .search-page-hero {
+        display: block;
+    }
+    .search-stats-grid {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        margin-top: 0.8rem;
+    }
+}
+
+/* Result cards with modern styling */
+.example-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-left: 4px solid #4CAF50;
+    padding: 14px 18px;
+    margin: 6px 0;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+.example-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transform: translateX(2px);
+}
+.example-surface {
+    font-size: 1.25em;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    font-family: 'Charis SIL', 'Doulos SIL', Georgia, serif;
+}
+.example-gloss {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 8px;
+    font-size: 1.05em;
+}
+.example-score {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    display: inline-block;
+}
+.example-id-badge {
+    background: #17a2b8;
+    color: white;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    display: inline-block;
+}
+.example-morph-count {
+    background: #6c757d;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    display: inline-block;
+}
+.example-badges {
+    margin-bottom: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.example-claim-badge {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    display: inline-block;
+}
+
+/* Search tips */
+.search-tip {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* Better button styling */
+.stButton > button {
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+/* Result count badge */
+.result-count {
+    background: #28a745;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+/* Pagination styling */
+.pagination-info {
+    background: #f1f3f5;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 8px 0;
+}
+
+/* Inline stat chips next to title */
+.stat-chip {
+    background: #e9ecef;
+    color: #495057;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.45em;
+    font-weight: 600;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Result card entrance animation */
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.example-card {
+    animation: fadeSlideIn 0.22s ease-out;
+}
+
+/* Facet pills */
+.facet-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    margin: 1px;
+}
+.facet-pill:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+.facet-pill-tag {
+    background: #e9ecef;
+    color: #495057;
+}
+.facet-pill-morph {
+    background: rgba(23, 162, 184, 0.15);
+    color: #117a8b;
+}
+
+/* ───────────────────────────────────────────────────────────────────────
+   Multi-search palette + per-search highlight classes.
+
+   Eight slots A-H, mirroring app/ui/igt.py:ANALYSIS_PALETTE so a search's
+   badge color matches its IGT analysis-band color where applicable.
+
+   Highlights stack: each match wraps in `<span class="hl-search-X">` and
+   uses an inset box-shadow as the underline so multiple classes layer
+   instead of fighting over `border-bottom`. Background tint is applied
+   from a soft alpha so two overlapping searches still read as a single
+   highlighted region rather than a dark blob.
+   ─────────────────────────────────────────────────────────────────────── */
+:root {
+    --hl-color-A: #c23b22;
+    --hl-color-B: #3a86a8;
+    --hl-color-C: #6b8e23;
+    --hl-color-D: #d4761c;
+    --hl-color-E: #7b2d8e;
+    --hl-color-F: #2e8b74;
+    --hl-color-G: #c7553b;
+    --hl-color-H: #456990;
+}
+
+.hl-search {
+    border-radius: 2px;
+    padding: 0 1px;
+    /* Each level inherits the underline color from a per-class custom
+       property (`--hl`), so nested wrappers don't fall back to currentColor
+       and lose their tint. */
+    box-shadow: inset 0 -2px 0 0 var(--hl, transparent);
+    background: var(--hl-bg, transparent);
+}
+.hl-search-A { --hl: var(--hl-color-A); --hl-bg: rgba(194, 59, 34, 0.18); }
+.hl-search-B { --hl: var(--hl-color-B); --hl-bg: rgba(58, 134, 168, 0.18); }
+.hl-search-C { --hl: var(--hl-color-C); --hl-bg: rgba(107, 142, 35, 0.18); }
+.hl-search-D { --hl: var(--hl-color-D); --hl-bg: rgba(212, 118, 28, 0.18); }
+.hl-search-E { --hl: var(--hl-color-E); --hl-bg: rgba(123, 45, 142, 0.18); }
+.hl-search-F { --hl: var(--hl-color-F); --hl-bg: rgba(46, 139, 116, 0.18); }
+.hl-search-G { --hl: var(--hl-color-G); --hl-bg: rgba(199, 85, 59, 0.18); }
+.hl-search-H { --hl: var(--hl-color-H); --hl-bg: rgba(69, 105, 144, 0.18); }
+
+/* Overlap stacking. When two or more searches hit the exact same span,
+   `_highlight_multi` nests the wrappers (longest-match outermost). Bump the
+   inner underline up by 3px per nesting level so each search's color stays
+   visible as its own stripe under the text. The overlapping background
+   tints layer naturally to a darker zone, marking the shared span. */
+.hl-search .hl-search {
+    box-shadow: inset 0 -5px 0 -3px var(--hl, transparent);
+}
+.hl-search .hl-search .hl-search {
+    box-shadow: inset 0 -8px 0 -6px var(--hl, transparent);
+}
+/* Mark the deepest overlap zone with a stronger top edge so the user can
+   tell at a glance "this fragment was matched by multiple searches". */
+.hl-search .hl-search {
+    box-shadow:
+        inset 0 -5px 0 -3px var(--hl, transparent),
+        inset 0  2px 0  0   rgba(0, 0, 0, 0.08);
+}
+
+/* Search-card chip (used in unified results to label which searches hit
+   a row, e.g. "[A][B]"). */
+.search-chip {
+    display: inline-block;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.7em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 8px;
+    margin-right: 3px;
+    color: white;
+}
+.search-chip-A { background: var(--hl-color-A); }
+.search-chip-B { background: var(--hl-color-B); }
+.search-chip-C { background: var(--hl-color-C); }
+.search-chip-D { background: var(--hl-color-D); }
+.search-chip-E { background: var(--hl-color-E); }
+.search-chip-F { background: var(--hl-color-F); }
+.search-chip-G { background: var(--hl-color-G); }
+.search-chip-H { background: var(--hl-color-H); }

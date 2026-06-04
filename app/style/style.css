@@ -1,0 +1,19 @@
+/* Shared styles across multiple pages */
+
+/* Stats boxes (used by 02_Search, 05_Claims) */
+.stat-box {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+}
+.stat-number {
+    font-size: 2em;
+    font-weight: bold;
+}
+.stat-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}

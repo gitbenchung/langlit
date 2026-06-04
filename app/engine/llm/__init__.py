@@ -1,0 +1,30 @@
+"""
+LLM subpackage — OpenAI client management, prompt helpers, all LLM calling patterns.
+"""
+from engine.llm.helpers import (         # noqa: F401
+    get_openai_api_key,
+    get_openai_client,
+    is_openai_available,
+    call_openai_chat,
+    call_openai_json,
+    format_interps_for_llm,
+    call_openai_choose_interpretation,
+    generate_ai_translation,
+    generate_wordbuilder_gloss,
+    format_stanza_for_llm,
+    call_openai_choose_stanza_candidates,
+    DEFAULT_MODEL,
+    load_prompt_parts,
+    load_tags_list,
+    get_recent_llm_logs,
+    clear_llm_logs,
+    coerce_index,
+    guess_index_from_payload,
+    select_word_type_for_phrase,
+    select_root_for_phrase,
+    select_morpheme_for_phrase,
+    select_verb_inflection_for_phrase,
+    select_flag_answer_for_phrase,
+    select_plural_infix_for_phrase,
+    select_plural_position_for_phrase,
+)

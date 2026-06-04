@@ -1,0 +1,263 @@
+/* ── Dictionary page styles ── */
+
+/* Stat cards */
+.dict-stat-box {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
+    padding: 12px 16px;
+    border-radius: 14px;
+    text-align: center;
+    transition: box-shadow 0.2s;
+}
+.dict-stat-box:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.dict-stat-number {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #1e293b;
+}
+.dict-stat-label {
+    font-size: 0.78em;
+    color: #64748b;
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Lexeme card */
+.lex-card {
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #3b82f6;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: #fff;
+    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.lex-card:hover {
+    background: #f8fafc;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.07);
+}
+.lex-card-selected {
+    border-color: #60a5fa;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.16);
+}
+.lex-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.lex-form {
+    font-size: 1.15em;
+    font-weight: 600;
+    color: #0f172a;
+}
+.lex-gloss {
+    color: #64748b;
+    font-style: italic;
+}
+.lex-def {
+    color: #475569;
+    margin-top: 3px;
+    font-size: 0.92em;
+    padding-left: 2px;
+}
+.lex-notes {
+    color: #6b7280;
+    font-style: italic;
+    font-size: 0.88em;
+    margin-top: 3px;
+}
+
+/* Category badges — colour set inline by page (one per tab) */
+.cat-badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+/* Edited indicator */
+.edited-badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #7c3aed;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 0.72em;
+    font-weight: 500;
+    margin-left: auto;
+}
+.unattested-badge {
+    display: inline-block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 0.72em;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+/* Morphology table */
+.morph-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+.morph-table th {
+    background: #f1f5f9;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid #cbd5e1;
+    color: #334155;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.morph-table td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+.morph-table tr:hover td {
+    background: #f0f9ff;
+}
+.morph-tag {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: #7c3aed;
+    font-size: 0.88em;
+    background: #f5f3ff;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+.morph-form-cell {
+    font-weight: 500;
+}
+.morph-list-header {
+    display: grid;
+    grid-template-columns: minmax(118px, 0.9fr) minmax(36px, 0.3fr) minmax(190px, 1.6fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 0.78em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    margin-bottom: 6px;
+    padding: 0 4px;
+}
+.morph-card {
+    display: grid;
+    grid-template-columns: minmax(118px, 0.9fr) minmax(36px, 0.3fr) minmax(190px, 1.6fr);
+    grid-template-areas:
+        "tags form cont"
+        "desc desc desc";
+    gap: 7px 10px;
+    align-items: start;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    background: #fff;
+    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.morph-card:hover {
+    background: #f8fafc;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.07);
+}
+.morph-card-selected {
+    border-color: #60a5fa;
+    background: #eff6ff;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.16);
+}
+.morph-cell {
+    min-width: 0;
+    color: #334155;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+.morph-cell-cont {
+    grid-area: cont;
+    color: #64748b;
+    font-size: 0.9em;
+    line-height: 1.35;
+}
+.morph-cell-desc {
+    grid-area: desc;
+    line-height: 1.45;
+    padding-top: 2px;
+}
+.morph-cell-tags {
+    grid-area: tags;
+    line-height: 1.65;
+}
+.morph-cell-form {
+    grid-area: form;
+}
+.morph-tag-empty {
+    color: #94a3b8;
+    background: #f8fafc;
+}
+.effective-feature-badge {
+    display: inline-block;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.78em;
+    margin-left: 5px;
+}
+.morph-edited-inline {
+    margin-left: 6px;
+}
+.morph-unattested-inline {
+    margin-left: 6px;
+}
+
+/* Metadata tags */
+.lex-meta-tags {
+    margin-top: 4px;
+}
+.meta-tag {
+    display: inline-block;
+    background: #f0f4ff;
+    color: #4b5563;
+    border: 1px solid #ddd6fe;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 0.73em;
+    margin-right: 3px;
+    margin-bottom: 2px;
+}
+
+/* ── Letter navigation pills ── */
+/* Tighten the built-in st.pills container */
+div[data-testid="stPills"] {
+    margin-bottom: 0.8rem;
+}
+div[data-testid="stPills"] button {
+    font-size: 0.82em !important;
+    padding: 2px 10px !important;
+    min-height: unset !important;
+    border-radius: 14px !important;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Compact action buttons next to cards */
+div[data-testid="column"] button[kind="secondary"],
+div[data-testid="column"] button[kind="primary"] {
+    border-radius: 999px;
+    min-height: 2.4rem;
+    white-space: nowrap;
+}

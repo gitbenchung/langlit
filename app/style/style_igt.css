@@ -1,0 +1,116 @@
+/* ── Shared IGT (Interlinear Glossed Text) styles ──
+   Used by Discovery and Search pages.                */
+
+.igt-unified {
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 48px), transparent 100%);
+    mask-image:         linear-gradient(to right, black calc(100% - 48px), transparent 100%);
+    padding: 2px 8px 2px 12px;
+    margin-top: -14px;
+    margin-bottom: 6px;
+    border-left: 3px solid #f0883e;
+    background: linear-gradient(135deg, rgba(240,136,62,0.025) 0%, transparent 100%);
+    border-radius: 0 0 8px 0;
+}
+.igt-unified table {
+    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Courier New', monospace;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    white-space: nowrap;
+    width: auto;
+}
+.igt-unified td {
+    padding: 4px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.08);
+    transition: background 0.15s ease;
+}
+
+/* Plus-separator cells between morpheme sub-columns */
+.igt-unified .igt-plus {
+    padding: 3px 1px !important;
+    font-size: 0.85em;
+    opacity: 0.5;
+    text-align: center;
+    min-width: 0;
+    border-bottom-color: transparent !important;
+}
+/* Token-group spacer column */
+.igt-unified .igt-tok-sep {
+    padding: 0 6px !important;
+    border-bottom: none !important;
+    min-width: 0;
+    width: 0;
+}
+
+/* Vertical feature stacking in gloss cells */
+.igt-unified .igt-gloss-stack {
+    vertical-align: top;
+}
+.igt-unified .igt-feat {
+    display: block;
+    width: fit-content;
+    line-height: 1.5;
+    font-size: 0.80em;
+    font-weight: 500;
+    white-space: nowrap;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 3px;
+    padding: 0 4px;
+    margin: 2px 0 0 0;
+    cursor: help;
+    transition: background 0.12s ease;
+}
+.igt-unified .igt-feat:hover {
+    background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Clickable IGT cells — hover + selection */
+.igt-unified .igt-clickable {
+    cursor: pointer;
+    transition: filter 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    border-radius: 3px;
+}
+.igt-unified .igt-clickable:hover {
+    filter: brightness(1.15);
+    background: rgba(240, 136, 62, 0.10);
+    box-shadow: 0 0 0 1px rgba(240, 136, 62, 0.2);
+}
+.igt-unified .igt-selected {
+    background: rgba(240, 136, 62, 0.14);
+    box-shadow: 0 0 0 1.5px rgba(240, 136, 62, 0.35);
+    border-radius: 3px;
+}
+
+/* Status-colored tokens in morph/gloss rows */
+.igt-unified .tok-gold {
+    color: #b8860b;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.7);
+}
+.igt-unified .tok-candidate {
+    color: #2b6cb0;
+    border-bottom: 2px solid rgba(74, 144, 217, 0.6);
+}
+.igt-unified .tok-unanalyzed {
+    color: #cc0000;
+    opacity: 0.75;
+}
+.igt-unified .tok-analyzed {
+    color: inherit;
+}
+.igt-unified .igt-morph {
+    color: #0066cc;
+    font-weight: 500;
+}
+.igt-unified .igt-gloss {
+    color: #666;
+    font-style: italic;
+}
+.igt-unified .igt-gap {
+    color: #cc0000;
+    font-weight: bold;
+}

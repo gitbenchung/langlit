@@ -1,0 +1,9 @@
+*.db-shm
+*.db-wal
+.sessions.json
+
+# ACE binary and compiled grammar images (large, platform-specific)
+engine/grammar/bin/ace-*
+engine/grammar/bin/*.dat
+engine/grammar/bin/tiny_test/tiny.dat
+engine/grammar/*/*.dat

@@ -1,0 +1,269 @@
+/* Interlinear Glossed Text (IGT) styles — Corpus Viewer.
+   {{FONT}} is substituted at runtime with LINGUISTIC_FONT_FAMILY. */
+
+@import url('https://fonts.googleapis.com/css2?family=Charis+SIL:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* -------- block container -------- */
+.corpus-igt-body .igt-display {
+    background: #f8f6f2;
+    border-radius: 10px;
+    padding: 18px 22px 16px;
+    margin: 14px 0;
+    scroll-margin-top: 80px;
+}
+
+/* -------- (N) original-surface header -------- */
+.corpus-igt-body .igt-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e3ded3;
+}
+.corpus-igt-body .igt-num {
+    font-size: 1.0em;
+    font-weight: 700;
+    color: #1a1a1a;
+    font-family: 'Consolas', 'Monaco', monospace;
+    flex: 0 0 auto;
+    user-select: none;
+}
+.corpus-igt-body .igt-orig {
+    font-family: {{FONT}};
+    font-size: 1.15em;
+    color: #1a1a1a;
+    line-height: 1.4;
+}
+
+/* -------- grid wrap: tier labels + column grid -------- */
+.corpus-igt-body .igt-grid-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.corpus-igt-body .igt-tier-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 2px;
+    min-width: 1.2em;
+}
+.corpus-igt-body .igt-tier-labels .igt-linenum {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.8em;
+    color: #888;
+    line-height: 1.5em;
+    height: 1.5em;
+    text-align: right;
+    user-select: none;
+}
+/* Align the three tier-labels (1, 2, 3) with the three stacked spans inside each .igt-col.
+   Each span has line-height ~1.5em so the labels step down roughly in sync. */
+
+/* -------- chunk grid (one chunk = one analysis OR one unanalyzed run) -------- */
+.corpus-igt-body .igt-chunks {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.2em;
+    row-gap: 0.8em;
+    align-items: flex-start;
+    flex: 1 1 auto;
+}
+.corpus-igt-body .igt-chunk {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    line-height: 1.5em;
+}
+.corpus-igt-body .igt-chunk-tokens {
+    display: flex;
+    gap: 0.4em;
+    padding: 0 3px 1px;
+}
+.corpus-igt-body .igt-chunk > div {
+    padding: 0 3px;
+    max-width: 100%;
+    /* morph/gloss strings can be very long; allow horizontal growth instead of wrapping */
+    white-space: nowrap;
+}
+.corpus-igt-body .igt-tok {
+    font-family: {{FONT}};
+    font-size: 1.05em;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+.corpus-igt-body .igt-morph {
+    font-family: {{FONT}};
+    font-size: 0.95em;
+    color: #0b5fae;          /* blue for morpheme breakdown */
+}
+.corpus-igt-body .igt-gloss {
+    font-family: {{FONT}};
+    font-size: 0.95em;
+    font-style: italic;
+    color: #333;
+}
+.corpus-igt-body .igt-gap {
+    color: #bbb;
+    font-weight: 400;
+}
+/* Compound (multi-token) analyses: visually group the tokens so the reader
+   can tell "these tokens share ONE analysis" vs. "each token analyzed
+   individually". */
+.corpus-igt-body .igt-kind-compound .igt-chunk-tokens {
+    border-bottom: 1px dashed #b8a98a;
+}
+.corpus-igt-body .igt-kind-gap .igt-chunk-tokens span {
+    color: #888;
+    font-weight: 500;
+}
+
+/* Gloss hidden = collapse morph + English gloss rows (kept for reading mode) */
+.corpus-igt-body.igt-gloss-hidden .igt-chunk .igt-morph,
+.corpus-igt-body.igt-gloss-hidden .igt-chunk .igt-gloss,
+.corpus-igt-body.igt-gloss-hidden .igt-tier-labels .igt-linenum:nth-child(n+2) {
+    visibility: hidden;
+    height: 0;
+    line-height: 0;
+    padding: 0;
+}
+
+/* -------- translation lines -------- */
+.corpus-igt-body .igt-trans {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 1.0em;
+    margin-top: 6px;
+    font-family: {{FONT}};
+    color: #1a1a1a;
+    line-height: 1.5;
+}
+.corpus-igt-body .igt-trans .igt-linenum {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.8em;
+    color: #888;
+    min-width: 1.2em;
+    text-align: right;
+    user-select: none;
+    flex: 0 0 auto;
+}
+.corpus-igt-body .igt-trans-secondary {
+    color: #444;
+}
+.corpus-igt-body .igt-quote {
+    flex: 1 1 auto;
+}
+.corpus-igt-body .igt-lang-tag {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.7em;
+    color: #666;
+    background: #efeae0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    flex: 0 0 auto;
+    user-select: none;
+}
+
+/* -------- audio -------- */
+.corpus-igt-body .igt-audio {
+    margin-top: 8px;
+}
+.corpus-igt-body .igt-audio audio {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* -------- search match highlight -------- */
+.corpus-igt-body .igt-display mark {
+    background: #fff59d;
+    color: inherit;
+    padding: 0 2px;
+    border-radius: 2px;
+}
+
+/* -------- sidebar ToC -------- */
+.corpus-igt-toc {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.85em;
+    line-height: 1.7;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+.corpus-igt-toc a {
+    color: #0066cc;
+    text-decoration: none;
+}
+.corpus-igt-toc a:hover { text-decoration: underline; }
+
+/* -------- empty state -------- */
+.corpus-igt-empty {
+    padding: 24px;
+    text-align: center;
+    color: #555;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px dashed #ccc;
+}
+
+/* -------- print (Cmd-P → Save as PDF) -------- */
+@media print {
+    header,
+    footer,
+    [data-testid="stSidebar"],
+    [data-testid="stToolbar"],
+    [data-testid="stHeader"],
+    [data-testid="stDecoration"],
+    .stAppDeployButton {
+        display: none !important;
+    }
+    .stApp, .stAppViewContainer, .main, .block-container {
+        background: white !important;
+        color: #000 !important;
+    }
+    /* Force dark, readable text for the page title and all Streamlit headings. */
+    h1, h2, h3, h4, .stMarkdown, .stCaption, .stTitle {
+        color: #000 !important;
+    }
+    .corpus-igt-body .igt-display {
+        background: transparent !important;
+        border: none;
+        padding: 6px 0;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .corpus-igt-body .igt-header {
+        border-bottom-color: #888;
+    }
+    .corpus-igt-body .igt-num,
+    .corpus-igt-body .igt-tier-labels .igt-linenum,
+    .corpus-igt-body .igt-trans .igt-linenum {
+        color: #000 !important;
+    }
+    .corpus-igt-body .igt-orig,
+    .corpus-igt-body .igt-tok,
+    .corpus-igt-body .igt-trans {
+        color: #000 !important;
+    }
+    .corpus-igt-body .igt-morph { color: #083a6e !important; }
+    .corpus-igt-body .igt-gloss { color: #222 !important; }
+    .corpus-igt-body .igt-gap   { color: #888 !important; }
+    .corpus-igt-body .igt-kind-compound .igt-chunk-tokens { border-bottom-color: #666 !important; }
+    .corpus-igt-body .igt-lang-tag {
+        background: transparent !important;
+        border: 1px solid #888;
+        color: #000 !important;
+    }
+    .corpus-igt-body .igt-tok, .corpus-igt-body .igt-orig   { font-size: 11.5pt; }
+    .corpus-igt-body .igt-morph, .corpus-igt-body .igt-gloss { font-size: 10.5pt; }
+    .corpus-igt-body .igt-trans            { font-size: 11pt; }
+    .corpus-igt-body mark {
+        background: transparent !important;
+        border-bottom: 1px solid #000;
+    }
+}

@@ -1,0 +1,48 @@
+# ============================================================
+# Testlang Grammar Reference — for LLM prompts
+# ============================================================
+
+categories:
+
+  - name: "Subject Agreement"
+    note: "required for verbs"
+    tags:
+      - tag: "[S.1Sg]"
+        gloss: "I (1st person singular subject)"
+      - tag: "[S.2Sg]"
+        gloss: "you (2nd person singular subject)"
+      - tag: "[S.3Sg]"
+        gloss: "he/she/it (3rd person singular subject)"
+      - tag: "[S.1Pl]"
+        gloss: "we (1st person plural subject)"
+      - tag: "[S.2Pl]"
+        gloss: "you all (2nd person plural subject)"
+      - tag: "[S.3Pl]"
+        gloss: "they (3rd person plural subject)"
+
+  - name: "Transitivity"
+    tags:
+      - tag: "[Intr]"
+        gloss: "Intransitive verb"
+      - tag: "[Trns]"
+        gloss: "Transitive verb"
+
+  - name: "Tense"
+    tags:
+      - tag: "[Pres]"
+        gloss: "Present tense"
+      - tag: "[Past]"
+        gloss: "Past tense"
+
+  - name: "Number"
+    tags:
+      - tag: "[Pl]"
+        gloss: "Plural"
+
+semantic_triggers:
+  - trigger: "will|going to"
+    tag: "[Fut]"
+    label: "Future"
+  - trigger: "did|was|-ed"
+    tag: "[Past]"
+    label: "Past"

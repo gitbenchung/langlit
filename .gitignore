@@ -1,0 +1,42 @@
+app/.secrets.toml
+app/.streamlit/*
+!app/.streamlit/secrets.toml.example
+.streamlit/
+pdfs/
+fst/compmorph-course
+__pycache__/
+*.pyc
+.DS_Store
+langlit.code-workspace
+langlit.egg-info/
+.vscode/
+app/backups/
+fst/hfst/
+fst/archive/
+
+# Runtime data — generated locally, not tracked
+*.pkl
+*.db
+llm_prompts.log
+app/results/
+
+# But keep the dummy/test language pack database
+!languages/dummy/*.db
+
+# Agent prompt files (local-only audit / onboarding prompts)
+*.prompt.md
+
+# Temporary debug/scratch scripts dropped in repo root
+_debug_*.py
+_check_*.py
+_test_*.py
+_repro_*.py
+*.bak
+
+# Tool / agent workspace state
+.playwright-mcp/
+.claude/worktrees/
+.claude/create_*
+
+# Local corpus key (not committed — contains token mappings)
+app/mask_key.json

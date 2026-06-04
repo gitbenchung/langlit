@@ -1,0 +1,79 @@
+/* --- Word Builder page --- */
+
+.wb-hero {
+  border-radius: 1rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+  background: rgba(15, 23, 42, 0.9);          /* nice in dark theme */
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+.wb-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.wb-subtitle {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.wb-word-card {
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.wb-word-form {
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.wb-word-tags {
+  margin-top: 0.3rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.wb-word-gloss {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.wb-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.wb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem 0.15rem 0.45rem;
+  background: rgba(30, 64, 175, 0.3);
+  border: 1px solid rgba(129, 140, 248, 0.8);
+  font-size: 0.75rem;
+}
+
+.wb-chip-index {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.wb-chip-lex {
+  font-weight: 500;
+}
+
+.wb-chip-tags {
+  font-family: var(--font-mono, monospace);
+  opacity: 0.85;
+}
