@@ -121,6 +121,10 @@ langlit/
 │   ├── pages/                  # Additional Streamlit pages
 │   ├── models/                 # Data models (Utterance, Claim, …)
 │   ├── storage/                # Persistence (SQLite default / pickle / GDrive)
+│   ├── ui/                     # Shared UI components (IGT rendering, exports, auth)
+│   ├── style/                  # CSS for the Streamlit pages
+│   ├── mcp_server/             # MCP server exposing the corpus to AI agents
+│   ├── notebooks/              # Demo notebooks (analyzer, wordbuilder)
 │   ├── .streamlit/
 │   │   └── secrets.toml.example  # Template for optional secrets
 │   └── requirements.txt        # Python dependencies
