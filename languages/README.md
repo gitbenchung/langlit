@@ -238,15 +238,33 @@ recover *which* allomorph the FST selected during analysis.
 
 ## 5. Transliterator
 
-Create a YAML file mapping source tokens to target tokens:
+Create a YAML file in
+[graphtransliterator](https://graphtransliterator.readthedocs.io/) format.
+All three sections are required. `tokens` lists every token that may appear
+in input (with its classes), `rules` maps each token to its output, and
+`whitespace` tells the engine how to treat whitespace tokens:
 
 ```yaml
-name: "Testlang orthographic normaliser"
 tokens:
-  a: "a"
-  e: "e"
+  a: [vowel]
+  b: [consonant]
+  # ... one entry per input token
+  ' ': [wb]
+rules:
+  a: a        # change the right-hand side to convert orthography
+  b: b
   # ...
+  ' ': ' '
+whitespace:
+  default: " "
+  consolidate: false
+  token_class: wb
 ```
+
+See `languages/dummy/transliterators/translit_testlang.yaml` for a complete
+working identity transliterator you can copy and modify.  Input characters
+that are not listed in `tokens` raise an error at transliteration time, so
+cover the full alphabet (and punctuation) of your texts.
 
 The path is configured via `transliterator_yaml` in `language.yaml`.
 

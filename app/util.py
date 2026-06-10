@@ -21,7 +21,7 @@ def remove_diacritics(text):
 
 
 def remove_punctuation(text):
-    return re.sub("[\?\.\:\;\,]", "", text)
+    return re.sub(r"[?.:;,]", "", text)
 
 # Function to replace any vowel with any diacritic to its macron equivalent
 def replace_vowels_with_macrons(text):
