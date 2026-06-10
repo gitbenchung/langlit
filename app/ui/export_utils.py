@@ -338,8 +338,8 @@ def build_multi_word_latex_document(
                 dt = datetime.fromisoformat(w.timestamp)
                 ts_str = dt.strftime("%Y-%m-%d %H:%M")
                 entry_parts.append(f"\\begin{{center}}{{\\small\\textit{{Added: {ts_str}}}}}\\end{{center}}")
-            except:
-                pass
+            except (ValueError, TypeError):
+                pass  # unparseable timestamp: omit it from the export
         
         # Source indicator
         source_label = "Wordbuilder" if w.source == "wordbuilder" else "Analyzer"

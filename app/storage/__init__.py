@@ -138,7 +138,7 @@ def _check_and_warn():
         import streamlit as st
         st.warning(msg, icon="\u26a0\ufe0f")
     except Exception:
-        print(f"WARNING: {msg}")
+        _logger.warning("%s", msg)
 
 
 # ---- Singletons -------------------------------------------------------

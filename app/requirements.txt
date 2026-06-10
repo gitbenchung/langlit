@@ -1,4 +1,6 @@
 streamlit>=1.42.0
+# Authlib is not imported directly, but streamlit's native OIDC sign-in
+# (st.login) requires it to be installed.
 Authlib>=1.3.2
 pandas
 graphtransliterator
@@ -15,8 +17,3 @@ text_highlighter
 pdflatex
 # MCP server for agent corpus investigation
 mcp>=1.0.0
-# Agent monitoring hub dependencies
-fastapi
-uvicorn[standard]
-httpx
-sse-starlette

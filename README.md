@@ -13,7 +13,7 @@ corpus annotation, and linguistic claim tracking.  The app is
 
 | Requirement | Notes |
 |---|---|
-| **Python 3.10+** | 3.10–3.11 recommended (HFST wheels are available for these) |
+| **Python 3.10–3.12** | The `hfst` dependency ships prebuilt wheels for these versions only (see note below) |
 | **pip** | Comes with Python |
 | **Git** | To clone the repo |
 
@@ -38,9 +38,13 @@ source .venv/bin/activate   # macOS / Linux
 pip install -r app/requirements.txt
 ```
 
-> **Note:** The `hfst` package (finite-state transducer engine) requires a
-> binary backend. On most platforms `pip install hfst` works. If it fails,
-> see [HFST installation docs](https://github.com/hfst/hfst#installation).
+> **Note:** The `hfst` package (finite-state transducer engine) is a binary
+> dependency. Prebuilt wheels exist for **Python 3.10–3.12 on macOS and
+> Linux only** — there are currently no Windows or Python 3.13 wheels, so
+> `pip install hfst` will try (and likely fail) to build from source there.
+> On Windows, use [WSL](https://learn.microsoft.com/windows/wsl/) or the
+> Dev Container below. For other failures, see the
+> [HFST installation docs](https://github.com/hfst/hfst#installation).
 
 ### 4. Run the app
 
@@ -117,7 +121,6 @@ langlit/
 │   ├── pages/                  # Additional Streamlit pages
 │   ├── models/                 # Data models (Utterance, Claim, …)
 │   ├── storage/                # Persistence (SQLite default / pickle / GDrive)
-│   ├── hub/                    # Agent orchestration hub
 │   ├── .streamlit/
 │   │   └── secrets.toml.example  # Template for optional secrets
 │   └── requirements.txt        # Python dependencies
@@ -127,6 +130,8 @@ langlit/
 ├── scripts/                    # Diagnostic & utility scripts
 │   ├── cleanup_overlaps.py     # Corpus overlap cleanup utility
 │   └── README.md
+├── docs/
+│   └── manuscript.pdf          # Paper describing the tool's design
 └── README.md                   # ← you are here
 ```
 
@@ -145,4 +150,5 @@ dependencies and start the Streamlit server.
 
 ## License
 
-See the repository for license details.
+This project is released under the [MIT License](LICENSE) — you are free
+to use, modify, and adapt it for your own language.

@@ -7,6 +7,7 @@ the application is unaware of the change.
 """
 
 import json
+import logging
 import sqlite3
 import threading
 import datetime as dt
@@ -22,6 +23,8 @@ from models.claims import Claim, Evidence, ClaimRevision
 from models.questions import Question, SearchCollection, Comment
 from models.review import ProposedChange
 from models.corpus_review import ChangeSession, CorpusChange
+
+_logger = logging.getLogger(__name__)
 
 try:
     from config import SQLITE_DB_FILENAME, SQLITE_DB_PATH
@@ -503,7 +506,7 @@ class SqliteCorpusStore(_SqliteBase, CorpusRepository):
                     self._insert_utterance(cur, idx, utt, corpus_id=corpus_id)
             return True
         except Exception as e:
-            print(f"SQLite corpus save error: {e}")
+            _logger.error("SQLite corpus save error: %s", e)
             return False
 
     def get_utterance(self, utterance_id: int, corpus_id: int = 1):
@@ -551,7 +554,7 @@ class SqliteCorpusStore(_SqliteBase, CorpusRepository):
                 )
             return True
         except Exception as e:
-            print(f"SQLite utterance update error: {e}")
+            _logger.error("SQLite utterance update error: %s", e)
             return False
 
     # -- GDrive sync --
@@ -913,7 +916,7 @@ class SqliteClaimStore(_SqliteBase, ClaimRepository):
                 )
             return True
         except Exception as e:
-            print(f"SQLite claim add error: {e}")
+            _logger.error("SQLite claim add error: %s", e)
             return False
 
     def update(self, claim: Claim) -> bool:
@@ -935,7 +938,7 @@ class SqliteClaimStore(_SqliteBase, ClaimRepository):
                 )
             return True
         except Exception as e:
-            print(f"SQLite claim update error: {e}")
+            _logger.error("SQLite claim update error: %s", e)
             return False
 
     def delete(self, claim_id: str) -> bool:
@@ -956,7 +959,7 @@ class SqliteClaimStore(_SqliteBase, ClaimRepository):
                 )
             return True
         except Exception as e:
-            print(f"SQLite claim delete error: {e}")
+            _logger.error("SQLite claim delete error: %s", e)
             return False
 
     def search(self, query: str) -> list[Claim]:
@@ -1268,7 +1271,7 @@ class SqliteDictionaryStore(_SqliteBase, DictionaryRepository):
                 )
             return True
         except Exception as e:
-            print(f"SQLite dict_meta upsert error: {e}")
+            _logger.error("SQLite dict_meta upsert error: %s", e)
             return False
 
     def delete_overlay(self, fingerprint: str, *, user: str = "") -> bool:

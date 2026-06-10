@@ -64,7 +64,7 @@ def format_datetime(iso_str: str) -> str:
     try:
         dt_obj = datetime.fromisoformat(iso_str)
         return dt_obj.strftime("%b %d, %Y at %H:%M")
-    except:
+    except (ValueError, TypeError):
         return iso_str
 
 

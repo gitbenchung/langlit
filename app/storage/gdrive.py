@@ -6,9 +6,12 @@ single module.  Both PickleClaimStore and Discovery.py delegate here.
 """
 
 import datetime as dt
+import logging
 import pickle
 from io import BytesIO
 from typing import Optional
+
+_logger = logging.getLogger(__name__)
 
 # GDrive SDK imports are optional -- they may not be installed locally.
 try:
@@ -261,7 +264,7 @@ def save_corpus_to_gdrive(corpus_data, main_name: str = "corpus.pkl") -> bool:
     data = pickle.dumps(corpus_data, protocol=pickle.HIGHEST_PROTOCOL)
     ok, msg = save_file_to_gdrive(data, main_name)
     if not ok:
-        print(f"GDrive save error: {msg}")
+        _logger.error("GDrive save error: %s", msg)
     return ok
 
 
@@ -276,7 +279,7 @@ def load_corpus_from_gdrive(main_name: str = "corpus.pkl"):
     try:
         return pickle.loads(result)
     except Exception as e:
-        print(f"GDrive load error: {e}")
+        _logger.error("GDrive load error: %s", e)
         return None
 
 

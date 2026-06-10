@@ -7,6 +7,7 @@ and Discovery.py corpus persistence.
 """
 
 import datetime as dt
+import logging
 import pickle
 import shutil
 from pathlib import Path
@@ -14,6 +15,8 @@ from typing import Optional
 
 from storage.base import ClaimRepository, CorpusRepository, ChangeLogger
 from models.claims import Claim, Evidence
+
+_logger = logging.getLogger(__name__)
 
 try:
     from config import CLAIMS_PICKLE_FILENAME, CORPUS_PICKLE_FILENAME
@@ -81,7 +84,7 @@ class PickleClaimStore(ClaimRepository):
                     self.claims = {}
                     self.subcategories = {}
             except Exception as e:
-                print(f"Error loading claims: {e}")
+                _logger.error("Error loading claims: %s", e)
                 self.claims = {}
                 self.subcategories = {}
         else:
@@ -109,7 +112,7 @@ class PickleClaimStore(ClaimRepository):
             self.last_saved_to = "local"
             return True
         except Exception as e:
-            print(f"Error saving claims: {e}")
+            _logger.error("Error saving claims: %s", e)
             return False
 
     def _get_serialized_data(self) -> bytes:
@@ -354,7 +357,7 @@ class PickleCorpusStore(CorpusRepository):
                 with open(self.filepath, "rb") as f:
                     self._data = pickle.load(f)
             except Exception as e:
-                print(f"Error loading corpus: {e}")
+                _logger.error("Error loading corpus: %s", e)
                 self._data = []
         else:
             self._data = []
@@ -372,7 +375,7 @@ class PickleCorpusStore(CorpusRepository):
             self._data = data
             return True
         except Exception as e:
-            print(f"Error saving corpus: {e}")
+            _logger.error("Error saving corpus: %s", e)
             return False
 
     def get_utterance(self, utterance_id: int):
