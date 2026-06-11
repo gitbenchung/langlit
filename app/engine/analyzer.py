@@ -38,6 +38,7 @@ Example usage:
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -64,7 +65,7 @@ except ImportError:
 # Import linguistic data models and FST engine
 try:
     from models.linguistic import Stanza, Analysis, Interpretation, Annotation
-    from engine.fst import get_engine
+    from engine.fst import get_engine, analyze_stanza as _fst_analyze_stanza
     engine = get_engine()
     _HAS_STRUCTURES = True
 except ImportError:
@@ -182,15 +183,24 @@ class MorphologicalAnalyzer:
         """Load the FST grammar."""
         if not _HAS_STRUCTURES or engine is None:
             return False
-        
+
+        # The xfscript loads its lexc grammar via a path relative to the
+        # script's own directory (e.g. "read lexc testlang.lexc"), so run
+        # it from there — same workaround Discovery.py uses. Without this,
+        # headless callers (batch tools, MCP server) silently get an empty
+        # FST when invoked from any other working directory.
+        prev_cwd = os.getcwd()
         try:
             script = self.fst_path.read_text(encoding="utf-8")
+            os.chdir(str(self.fst_path.resolve().parent))
             engine.parse_line(script)
             self._fst_loaded = True
             return True
         except Exception as e:
             print(f"Warning: Could not load FST: {e}")
             return False
+        finally:
+            os.chdir(prev_cwd)
     
     def is_ready(self) -> bool:
         """Check if the analyzer is ready to process text."""
@@ -277,9 +287,11 @@ class MorphologicalAnalyzer:
         if not self.is_ready():
             return result
         
-        # Create Stanza and run FST analysis
+        # Run FST analysis. Stanza() alone no longer auto-analyzes (see the
+        # note in models.linguistic.Stanza) — analyses must be populated via
+        # engine.fst.analyze_stanza, the same call the UI pages use.
         try:
-            self._stanza = Stanza(normalized)
+            self._stanza = _fst_analyze_stanza(normalized)
             
             # Convert Stanza analyses to our format
             for analysis in getattr(self._stanza, "analyses", []) or []:
