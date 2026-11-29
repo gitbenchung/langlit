@@ -1,0 +1,15 @@
+
+clear stack
+
+define Vowel     a | e | i | o | u ;
+define Consonant p | t | k | s | m | n | l | w | g | d | h | v ;
+
+! Load the lexc grammar (path relative to this script's directory)
+read lexc testlang.lexc
+
+define Lexicon ;
+
+! No phonological rules for Testlang — identity transform
+define Grammar Lexicon ;
+
+push Grammar

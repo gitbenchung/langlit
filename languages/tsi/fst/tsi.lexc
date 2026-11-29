@@ -1,0 +1,64 @@
+Multichar_Symbols
+[V]                         ! Verb
+[N]                         ! Noun
+[-1SG.II.IRR]               ! First-person Singular Series II Irrealis
+[-1SG.II]                   ! First-person Singular Series II
+[-1PL.II]                   ! First-person Plural Series II
+[-2SG.II]                   ! Second-person Singular Series II
+[-2PL.II]                   ! Second-person Plural Series II
+[-3.II]                     ! Third-person Series II
+[=PN]                       ! Proper Noun
+[=CN.IRR]                   ! Common Noun Irrealis
+[=CN]                       ! Common Noun
+[-SX]                       ! Subject Extraction
+[V]                         ! Verb
+[N]                         ! Noun
+
+LEXICON Inflection
+SeriesII ;
+AgreeingNClitic ;
+SX ;
+
+! ------------------------------------------------------------------
+! Inflection (Series II Clisis)
+! Upper side: [tags]|surface+   (+/- marks morpheme boundary)
+! Lower side: surface
+! ------------------------------------------------------------------
+
+LEXICON SeriesII
+[-1SG.II]|i+:-i             # ; ! I, my 
+[-1SG.II.IRR]|u+:-u         # ; ! I, my (in hypothetical/ conditional statement)
+[-1PL.II]|m+:-m             # ; ! We, our 
+[-2SG.II]|n+:-n             # ; ! You, your (singular)
+[-2PL.II]|sm+:-sm           # ; ! You, your (plural)
+[-3.II]|t+:-t               # ; ! He/she/it/they, his/her/its/their
+
+LEXICON SX
+[-SX]|it+:-it               # ; ! Clause boundary
+
+LEXICON AgreeingNClitic
+[-3.II][=CN.IRR]|ł+:-ł      # ; ! A common noun (e.g., dog, cat, man) in a hypothetical/ conditional statement
+[-3.II][=CN]|i+:-i          # ; ! A common noun (e.g., dog, cat, man, your younger sister)
+[-3.II][=PN]|s+:-s           # ; ! A proper noun (e.g., a specific name like Lucy, one's grandmother, 'this guy')
+
+! ------------------------------------------------------------------
+! Noun Roots
+! Upper side: gloss|surface
+! ------------------------------------------------------------------
+
+LEXICON NounRoot
+house|waap+:waap        Inflection ; ! house
+name|waa+:waa           Inflection ; ! name
+grandmother|nts'i'its+:nts'i'its  Inflection ; ! grandmother
+woman|hana'ax̱+:hana'ax̱            Inflection ; ! woman
+hoon|hoon+:hoon         Inflection ; ! fish
+niya'a|niya'a+:niya'a   Inflection ; ! grandfather
+ła'at|ła'at+:ła'at      Inflection ; ! ball
+łiła'am|łiła'am+:łiła'am          Inflection ; ! leg, foot
+mo'on|mo'on+:mo'on      Inflection ; ! salt
+lagyi'il|lagyi'il+:lagyi'il       Inflection ; ! eyebrows
+ma'ay|ma'ay+:ma'ay      Inflection ; ! berries
+kpa'aw|kpa'aw+:kpa'aẅ   Inflection ; ! chin
+ts'ila'a|ts'ila'a+:ts'ila'a       Inflection ; ! basket
+łmkdii|łmkdii+:łmkdii      Inflection ; ! opposite gender sibling (brother for a woman/ sister for a man)
+iłi'i|iłi'i+:iłi'i         Inflection ; ! blood

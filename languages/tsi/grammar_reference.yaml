@@ -1,0 +1,29 @@
+# ============================================================
+# Testlang Grammar Reference — for LLM prompts
+# ============================================================
+
+categories:
+
+  - name: "Series II Clisis"
+    note: "Includes similar Agreeing Noun Clitics and Subject Extraction Clitic"
+    tags:
+      - tag: "[-1SG.II]"
+        gloss: "I, my (First-person Singular Series II)"
+      - tag: "[-1SG.II.IRR]"
+        gloss: "I, my (First-person Singular Series II Irrealis)"
+      - tag: "[-1PL.II]"
+        gloss: "We, our (First-person Plural Series II)"
+      - tag: "[-2SG.II]"
+        gloss: "You, your (Second-person Singular Series II)"
+      - tag: "[-2PL.II]"
+        gloss: "You, your (Second-person Plural Series II)"
+      - tag: "[-3.II]"
+        gloss: "He/she/it/they, his/her/its/their (Third-person Series II)"
+      - tag: "[-SX]"
+        gloss: "extracted subject marker (clause boundary)"
+      - tag: "[=CN.IRR]"
+        gloss: "Common Noun Marker (Common Noun Irrealis)"
+      - tag: "[=CN]"
+        gloss: "Common Noun Marker (Common Noun)"
+      - tag: "[=PN]"
+        gloss: "Proper Noun Marker (Proper Noun)"

@@ -1,0 +1,284 @@
+# ============================================================
+# Testlang — Dummy Language Pack
+# ============================================================
+# A minimal language pack for testing and as a template when
+# creating your own.  Ships with a tiny FST grammar, a sample
+# corpus, and a no-op phonology module.
+# ============================================================
+
+# ------------------------------------------------------------------
+# Identity
+# ------------------------------------------------------------------
+language_name: "Sgüüx̱s"
+language_iso: "tsi"
+language_description: "Southern Tsimshian language"
+gloss_language: "English"
+
+# ------------------------------------------------------------------
+# Corpus Definitions (synced to DB on app startup by name)
+# ------------------------------------------------------------------
+# Each entry declares a corpus that should exist in the database.
+# Reordering this list has no effect — matching is always by name.
+corpora:
+  - name: "main"
+    description: "Sample corpus for Sgüüx̱"
+    source_type: "grammar_text"
+  - name: "elicitation"
+    description: "Elicitation sessions"
+    source_type: "elicitation"
+
+# ------------------------------------------------------------------
+# File Paths (relative to this language pack directory)
+# ------------------------------------------------------------------
+fst_script: "fst/tsi.xfscript"
+lexc_grammar: "fst/tsi_down.lexc"
+transliterator_yaml: "transliterators/translit_tsi.yaml"
+
+# Storage filenames
+corpus_pickle: "tsi.pkl"
+claims_pickle: "claims.pkl"
+sqlite_db: "testlang.db"
+
+# ------------------------------------------------------------------
+# UI
+# ------------------------------------------------------------------
+linguistic_font_family: "'Charis SIL', 'Doulos SIL', Georgia, serif"
+example_words:
+  - "waap"      # house
+embed_model_search: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+embed_model_wordbuilder: "all-MiniLM-L6-v2"
+export_filename_prefix: "tsi"
+
+# ------------------------------------------------------------------
+# Orthography
+# ------------------------------------------------------------------
+vowel_to_macron:
+  a: "a̱"
+  u: "ü"
+
+consonant_to_macron:
+  x: "x̱"
+  k: "ḵ"
+  w: "ẅ"
+  g: "g̱"    
+  l: "'l"
+  m: "'m"
+  n: "'n"
+  w: "'w"
+  w: "'ẅ"
+  y: "'y"
+
+short_vowel_to_long:
+  a: "aa"
+  e: "ee"
+  i: "ii"
+  o: "oo"
+  ü: "üü"
+  
+multichar_special_cons:
+  k': "k'"
+  kw: "kw"
+  k'w: "k'w"
+  k'y: "k'y"
+  ḵ': "ḵ'"
+  ł: "ł"
+  p': "p'"
+  t': "t'"
+  ts': "ts'"
+  ’: "'"
+  ch: "ch"
+  dz: "dz"
+  gw: "gw"
+  gy: "gy"
+  ky: "ky"
+  ts: "ts"
+  xw: "xw"
+  xy: "xy"
+
+# ------------------------------------------------------------------
+# Lexicon Constants (match LEXICON names in testlang.lexc)
+# ------------------------------------------------------------------
+start_lexicon: "Root"
+
+noun_core: "NounRoot"
+other_core: ""
+det_core: ""
+
+noun_root_lexicons: ["NounRoot"]
+det_root_lexicons: []
+
+# ------------------------------------------------------------------
+# Dictionary Page — configurable tabs
+# ------------------------------------------------------------------
+# Each entry defines one tab on the Dictionary page.  See §9 in
+# languages/README.md for full documentation.
+dictionary:
+  tabs:
+    - label: "Verbs"
+      icon: "📗"
+      type: "lexeme"
+      lexicons: ["VerbRoot"]
+    - label: "Nouns"
+      icon: "📘"
+      type: "lexeme"
+      lexicons: ["NounRoot"]
+    - label: "Morphology"
+      icon: "🔬"
+      type: "morphology"
+      lexicons: []
+
+# ------------------------------------------------------------------
+# Wordbuilder — Inflection
+# ------------------------------------------------------------------
+inflection_lexicon_families:
+  SeriesII:
+    - "Series II"
+  Subject Extraction:
+    - "SX"
+  AgreeingNClitic:
+    - "AgreeingNClitic"
+
+inflection_gate_lexicon: "NounRoot"
+
+# ------------------------------------------------------------------
+# Wordbuilder — Word-type Templates
+# ------------------------------------------------------------------
+word_type_templates:
+  "Noun": {}
+
+# ------------------------------------------------------------------
+# Wordbuilder — Question Presets
+# ------------------------------------------------------------------
+question_presets: {}
+
+# ------------------------------------------------------------------
+# Requirement-to-question mapping
+# ------------------------------------------------------------------
+requirement_to_question: []
+
+# ------------------------------------------------------------------
+# Tag Question Map
+# ------------------------------------------------------------------
+tag_question_map:
+  "[S.1Sg]": "Is the subject 1st person singular?"
+  "[S.2Sg]": "Is the subject 2nd person singular?"
+  "[S.3Sg]": "Is the subject 3rd person singular?"
+  "[S.1Pl]": "Is the subject 1st person plural?"
+  "[S.2Pl]": "Is the subject 2nd person plural?"
+  "[S.3Pl]": "Is the subject 3rd person plural?"
+
+# ------------------------------------------------------------------
+# Wordbuilder — Verb Tag Requirements
+# ------------------------------------------------------------------
+verb_tag_requirements:
+  VTYPE:
+    prompt: "Is this verb intransitive or transitive?"
+    choices:
+      Intransitive:
+        required_tags: ["[Intr]"]
+        forbidden_tags: ["[Trns]"]
+        description: "verb with no direct object"
+      Transitive:
+        required_tags: ["[Trns]"]
+        forbidden_tags: ["[Intr]"]
+        description: "verb with a direct object"
+
+# Question-to-tag links (none for Testlang)
+question_tag_links: []
+
+# ------------------------------------------------------------------
+# Verb Inflection Tag Map
+# ------------------------------------------------------------------
+verb_inflection_tag_map:
+  intransitive:
+    feature_key: "VTYPE"
+    required_tags: ["[Intr]"]
+    forbidden_tags: ["[Trns]"]
+  transitive:
+    feature_key: "VTYPE"
+    required_tags: ["[Trns]"]
+    forbidden_tags: ["[Intr]"]
+
+# ------------------------------------------------------------------
+# Phonological Inventory
+# ------------------------------------------------------------------
+vowels: ["a", "aa", "e", "ee", "i", "ii", "u", "uu", "o", "oo", "a̱", "ü", "üü"]
+
+low_vowel: ["a", "a̱"]
+high_vowel: ["ü", "u", "i"]
+front_vowel: ["a", "e", "i"]
+back_vowel: ["ü", "u", "o"]
+
+consonant_clusters:
+  - "ch"
+  - "dz"
+  - "gw"
+  - "gy"
+  - "ky"
+  - "ts"
+  - "xw"
+  - "xy"
+  - "'l"
+  - "'m"
+  - "'n"
+  - "'w"
+  - "'ẅ"
+  - "'y"
+  - "k'"
+  - "kw"
+  - "k'w"
+  - "k'y"
+  - "ḵ'"
+  - "p'"
+  - "t'"
+
+consonant_clusters_tokenize:
+  - "ch"
+  - "dz"
+  - "gw"
+  - "gy"
+  - "ky"
+  - "ts"
+  - "xw"
+  - "xy"
+  - "'l"
+  - "'m"
+  - "'n"
+  - "'w"
+  - "'ẅ"
+  - "'y"
+  - "k'"
+  - "kw"
+  - "k'w"
+  - "k'y"
+  - "ḵ'"
+  - "p'"
+  - "t'"
+
+consonant_chars: ["ch", "dz", "gw", "gy", "ky", "ts", "xw", "xy", "'l", "'m", "'n", "'w", "'ẅ", "'y", "k'", "kw", "k'w", "k'y", "ḵ'", "g̱", "p'", "t'", "b", "g", "h", "k", "l", "ł", "ẅ", "m", "n", "p", "ḵ", "s", "t", "w", "y", "x", "x̱", "'"]
+
+nasals: ["m", "n", "'n", "'m"]
+glottal: ["'"]
+glottal_cons: ["p'", "t'", "k'", "g'", "'m", "'n", "'l", "'w", "'y", "'ẅ", "ts'"]
+sibilant: ["s", "ch", "ts", "ts'"]
+sonorant: ["m", "n", "l", "w", "y", "'m", "'n", "'l", "'w", "'y", "'ẅ"]
+
+specials_phon: []
+
+# ------------------------------------------------------------------
+# Infixes — none for Testlang (empty list disables the UI)
+# ------------------------------------------------------------------
+# To add an infix process, define entries like:
+#   infixes:
+#     - concept: "Plural"
+#       tag_pattern: "[pl]"
+#       surface_tokens: ["PL"]
+#       allomorphs: [["Si", "si"]]
+#       module: "plural"
+infixes: []
+
+# ------------------------------------------------------------------
+# Pluggable Language Modules
+# ------------------------------------------------------------------
+# Use the no-op phonology (identity transform) and no infix logic.
+phonology_module: "phonology"

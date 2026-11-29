@@ -1,0 +1,86 @@
+# Identity transliterator for Testlang, in graphtransliterator format.
+#
+# This is a working template: every token maps to itself, so transliteration
+# leaves text unchanged. To define a real orthography conversion, change the
+# productions in `rules` (and add context rules as needed — see
+# https://graphtransliterator.readthedocs.io/).
+#
+# graphtransliterator requires all three sections below:
+#   tokens     — every token that may appear in input, with its classes
+#   rules      — a mapping from token (or token-with-context) to output
+#   whitespace — how whitespace tokens are treated
+
+tokens:
+  a: [vowel]
+  e: [vowel, front]
+  i: [vowel, front]
+  o: [vowel]
+  u: [vowel]
+  p: [consonant]
+  t: [consonant]
+  k: [consonant]
+  s: [consonant]
+  m: [consonant]
+  n: [consonant]
+  l: [consonant]
+  w: [consonant]
+  b: [letter]
+  c: [letter]
+  d: [letter]
+  f: [letter]
+  g: [letter]
+  h: [letter]
+  j: [letter]
+  q: [letter]
+  r: [letter]
+  v: [letter]
+  x: [letter]
+  y: [letter]
+  z: [letter]
+  "'": [punct]
+  '-': [punct]
+  '.': [punct]
+  ',': [punct]
+  '?': [punct]
+  '!': [punct]
+  ' ': [wb]
+
+rules:
+  a: a
+  e: e
+  i: i
+  o: o
+  u: u
+  p: p
+  t: t
+  k: k
+  s: s
+  m: m
+  n: n
+  l: l
+  w: w
+  b: b
+  c: c
+  d: d
+  f: f
+  g: g
+  h: h
+  j: j
+  q: q
+  r: r
+  v: v
+  x: x
+  y: y
+  z: z
+  "'": "'"
+  '-': '-'
+  '.': '.'
+  ',': ','
+  '?': '?'
+  '!': '!'
+  ' ': ' '
+
+whitespace:
+  default: " "
+  consolidate: false
+  token_class: wb

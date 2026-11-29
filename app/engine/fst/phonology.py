@@ -8,4 +8,5 @@ or as the phonology_module for a language with no phonological alternations.
 
 def apply_phonology(s: str, *, to_surface: bool = True) -> str:
     """Identity transform — no phonological rules applied."""
+
     return s
