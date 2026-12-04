@@ -11,6 +11,7 @@ Multichar_Symbols
 [=CN.IRR]                   ! Common Noun Irrealis
 [=CN]                       ! Common Noun
 [-SX]                       ! Subject Extraction
+[-ATTR]                     ! Attributive
 [V]                         ! Verb
 [N]                         ! Noun
 
@@ -18,6 +19,7 @@ LEXICON Inflection
 SeriesII ;
 AgreeingNClitic ;
 SX ;
+ATTR ;
 
 ! ------------------------------------------------------------------
 ! Inflection (Series II Clisis)
@@ -41,6 +43,9 @@ LEXICON AgreeingNClitic
 [-3.II][=CN]|i+:-i          # ; ! A common noun (e.g., dog, cat, man, your younger sister)
 [-3.II][=PN]|s+:-s           # ; ! A proper noun (e.g., a specific name like Lucy, one's grandmother, 'this guy')
 
+LEXICON ATTR
+[-ATTR]|m+:-m               # ; ! Attributive meaning (e.g., goes before what it modifies)
+
 ! ------------------------------------------------------------------
 ! Noun Roots
 ! Upper side: gloss|surface
@@ -48,17 +53,62 @@ LEXICON AgreeingNClitic
 
 LEXICON NounRoot
 house|waap+:waap        Inflection ; ! house
+house|waalp+:waalp      Inflection ; ! house
 name|waa+:waa           Inflection ; ! name
 grandmother|nts'i'its+:nts'i'its  Inflection ; ! grandmother
 woman|hana'ax̱+:hana'ax̱            Inflection ; ! woman
-hoon|hoon+:hoon         Inflection ; ! fish
-niya'a|niya'a+:niya'a   Inflection ; ! grandfather
-ła'at|ła'at+:ła'at      Inflection ; ! ball
-łiła'am|łiła'am+:łiła'am          Inflection ; ! leg, foot
-mo'on|mo'on+:mo'on      Inflection ; ! salt
-lagyi'il|lagyi'il+:lagyi'il       Inflection ; ! eyebrows
-ma'ay|ma'ay+:ma'ay      Inflection ; ! berries
-kpa'aw|kpa'aw+:kpa'aẅ   Inflection ; ! chin
-ts'ila'a|ts'ila'a+:ts'ila'a       Inflection ; ! basket
-łmkdii|łmkdii+:łmkdii      Inflection ; ! opposite gender sibling (brother for a woman/ sister for a man)
-iłi'i|iłi'i+:iłi'i         Inflection ; ! blood
+fish|hoon+:hoon         Inflection ; ! fish
+grandfather|niya'a+:niya'a   Inflection ; ! grandfather
+ball|ła'at+:ła'at      Inflection ; ! ball
+leg, foot|łiła'am+:łiła'am          Inflection ; ! leg, foot
+salt|mo'on+:mo'on      Inflection ; ! salt
+eyebrows|lagyi'il+:lagyi'il       Inflection ; ! eyebrows
+berries|ma'ay+:ma'ay      Inflection ; ! berries
+chin|kpa'aw+:kpa'aẅ   Inflection ; ! chin
+basket|ts'ila'a+:ts'ila'a       Inflection ; ! basket
+basket|ts'ila̱'a̱+:ts'ila̱'a̱       Inflection ; ! basket
+opposite gender sibling (brother for a woman/ sister for a man)|łmkdii+:łmkdii      Inflection ; ! opposite gender sibling (brother for a woman/ sister for a man)
+blood|iłi'i+:iłi'i         Inflection ; ! blood
+uncle|nabiip+:nabiip      Inflection ; ! uncle
+heart|g̱oot+:g̱oot            Inflection ; ! heart
+starfish|g̱amaats+:g̱amaats   Inflection ; ! starfish
+sister (of a woman)|łgaawk+:łgaawk      Inflection ; ! sister (of a woman)
+sewing needle|'laḵ+:'laḵ            Inflection ; ! sewing needle
+lingcod|wa̱t'ukw+:wa̱t'ukw   Inflection ; ! lingcod
+brother (of a man), same-gender sibling (male)|waky+:waky            Inflection ; ! brother (of a man), same-gender sibling (male)
+cat|duus+:duus            Inflection ; ! cat
+dishes|no'oł+:no'oł         Inflection ; ! dishes
+ears|ts'mmüüx+:ts'mmüüx       Inflection ; ! ears
+man, boy|'yaxw+:'yaxw         Inflection ; ! man, boy
+bread|anaaxy+:anaaxy      Inflection ; ! bread
+mouth, the front of, the doorway of (a building)|aax̱+:aax̱               Inflection ; ! mouth, the front of, the doorway of (a building)
+tooth|'waan+:'waan         Inflection ; ! tooth
+ashes|goom+:goom            Inflection ; ! ashes
+crow|ḵ'awḵ'aw+:ḵ'awḵ'aw       Inflection ; ! crow
+voice|amhaẅ+:amhaẅ         Inflection ; ! voice
+fourth finger|łgwisg̱ay+:łgwisg̱ay       Inflection ; ! fourth finger
+sand fleas|buweel+:buweel      Inflection ; ! sand fleas
+money|daala+:daala         Inflection ; ! money
+day|sah+:sah               Inflection ; ! day
+marten|yeni+:yeni          Inflection ; ! marten
+cranberries|dahdee+:dahdee     Inflection ; ! cranberries
+mother|noh+:noh            Inflection ; ! mother
+battle ship|manwo+:manwo   Inflection ; ! battle ship
+father|niya'a+:niya'a      Inflection ; ! father
+basket weaving, diagonal weaving|gyilkshuu+:gyilkshuu                   Inflection ; ! basket weaving, diagonal weaving
+pig|gwasoo+:gwasoo         Inflection ; ! pig
+one's children|kłg$üü+:kłg$üü          Inflection ; ! one's children
+cloth, sail, canvas|ało'o+ało'o        Inflection ; ! cloth, sail, canvas
+butter knife|hax̱ba̱ta̱+:hax̱ba̱ta̱          Inflection ; ! butter knife
+glass|tgwa̱h+:tgwa̱h         Inflection ; ! glass
+lid|hap'ast+:hap'ast       Inflection ; ! lid
+snake|laalt+:laalt         Inflection ; ! snake
+mountain goat|matxy+:matxy Inflection ; ! mountain goat
+bark, dry skin|malk+:malk  Inflection ; ! bark, dry skin
+song|liimxy+:liimxy        Inflection ; ! song
+one's child|łguułk+:łguułk Inflection ; ! one's child
+butterfly|ba̱x̱bog̱mgyemk+:ba̱x̱bog̱mgyemk   Inflection ; ! butterfly
+knife, iron|t'u'utsk+:t'u'utsk         Inflection ; ! knife, iron
+squirrel|dasx̱+:dasx̱        Inflection ; ! squirrel
+nails, claws|lax̱s+:lax̱s    Inflection ; ! nails, claws
+sand|aẅs+:aẅs              Inflection ; ! sand

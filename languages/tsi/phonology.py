@@ -90,7 +90,7 @@ def apply_phonology(s: str, *, to_surface: bool = True) -> str:
     # \1 = what what the thing captured by ()
     
     # DZ Voicing Optional Rule
-
+    import pdb;pdb.set_trace() 
     s= re.sub(r"((?:(?<=['])|(?<=[iüua̠a]))ts\-(?:(?=[mns])|(?=[aeiouüa̠])))", lambda match: random.choice(["ts-", "dz-"]), s)
     
     # Glide Insert
@@ -129,9 +129,9 @@ def apply_phonology(s: str, *, to_surface: bool = True) -> str:
     
     s= re.sub(r'(ky\-(?=[aeioua̱ü])|ky\-(?=[nm]))', r'gy-',s)
     
-    # Vowel / Nasal Adjacency Voicing x_ > g_
+    # Vowel / Nasal Adjacency Voicing x_ > g_ | Avoid sx_ cluster
     
-    s= re.sub(r'(x̱\-(?=[aeioua̱ü])|x̱\-(?=[nm]))', r'g̱-',s)
+    s= re.sub(r'(?:(?<!s)x̱\-(?=[aeioua̱ü])|x̱\-(?=[nm]))', r'g̱-',s)
     
     # Vowel / Nasal Adjacency Voicing k_ > g_
     
@@ -178,11 +178,9 @@ def apply_phonology(s: str, *, to_surface: bool = True) -> str:
     
     s= re.sub(r"i'i(?:(?=(?:ts\-|dz\-)(?=[nm])))", lambda match: random.choice(interrupt_glottal_i2), s)
     
-
     interrupt_glottal_a1= ["a'a", "aa'", "a'"]
     interrupt_glottal_a2= ["a'a", "a'"]
     
-    import pdb;pdb.set_trace() 
     s= re.sub(r"a'a(?=(?:ḵ\-|x̱\-|g̱\-|ẅ\-|ł\-|[mtdysuanm]\-))", lambda match: random.choice(interrupt_glottal_a2), s)
     
     s= re.sub(r"a'a(?=(?:\-t|(?:ḵ\-|x̱\-|ẅ\-|[mtdy]\-)))", lambda match: random.choice(interrupt_glottal_a1), s)
