@@ -114,6 +114,7 @@ def _lang_path(key: str, default: str = "") -> Path:
 
 FST_SCRIPT_PATH: Path = _lang_path("fst_script")
 LEXC_GRAMMAR_PATH: Path = _lang_path("lexc_grammar")
+print(LEXC_GRAMMAR_PATH)
 TRANSLITERATOR_YAML_PATH: Path = _lang_path("transliterator_yaml")
 
 # HPSG / ACE paths — relative to the *app* directory (not the language pack)
@@ -561,7 +562,7 @@ def _extract_tags_from_lexc(lexc_path: Path) -> str:
 
 
 TAGS_LIST_TEXT: str = _extract_tags_from_lexc(LEXC_GRAMMAR_PATH)
-
+print(TAGS_LIST_TEXT)
 
 def get_tags_list() -> str:
     """Return the tag list text for LLM prompts.

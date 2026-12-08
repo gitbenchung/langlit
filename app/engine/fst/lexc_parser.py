@@ -206,10 +206,12 @@ def parse_lexc(
     -------
     LexcInventory
     """
+    import pdb;pdb.set_trace()
     _specials: set[str] = specials or set()
     path = Path(path)
+    print(path)
     text = path.read_text(encoding="utf-8")
-
+    print(text)
     lexicons: dict[str, list[tuple[str, str, str, str]]] = {}
     lexicon_order: list[str] = []
     current_lexicon: str | None = None

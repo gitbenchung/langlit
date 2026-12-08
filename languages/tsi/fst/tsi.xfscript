@@ -1,11 +1,11 @@
 
 clear stack
 
-define Vowel     a | e | i | o | u ;
-define Consonant p | t | k | s | m | n | l | w | g | d | h | v ;
+define Vowel     a | e | i | o | u | ü | a̱ ;
+define Consonant b | c h | d | d z | g | {gw} | {gy} | {g'} | h | x̱ | ḵ | k | {k'} | {kw} | {ky} | {k'y} | {k'w} | l | {'l} | ł | m | n | {'n} | p | {p'} | s | t | {t'} | {ts} | {ts'} | w | {'w} | ẅ | {'ẅ} | x | {xw} | {xy} | y | {'y} ;
 
 ! Load the lexc grammar (path relative to this script's directory)
-read lexc testlang.lexc
+read lexc tsi.lexc
 
 define Lexicon ;
 

@@ -137,7 +137,8 @@ inflection_lexicon_families:
     - "SX"
   AgreeingNClitic:
     - "AgreeingNClitic"
-
+  Attributive:
+    - "Attributive"
 inflection_gate_lexicon: "NounRoot"
 
 # ------------------------------------------------------------------
